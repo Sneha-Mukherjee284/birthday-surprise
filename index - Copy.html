@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise 🎉</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:url("background.png") center/cover no-repeat;
+font-family:Arial;
+overflow:hidden;
+}
+
+/* balloons */
+
+.balloon{
+position:absolute;
+bottom:-120px;
+width:70px;
+animation:floatUp 12s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-130vh);}
+}
+
+/* intro button */
+
+.intro-btn{
+position:absolute;
+top:40%;
+padding:12px 20px;
+background:#ff4d6d;
+color:white;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* envelope */
+
+.envelope{
+position:absolute;
+top:55%;
+width:240px;
+height:160px;
+background:#e63946;
+border-radius:6px;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:120px solid transparent;
+border-right:120px solid transparent;
+border-bottom:80px solid #ff6b6b;
+transform-origin:top;
+transition:0.8s;
+z-index:2;
+}
+
+.envelope-text{
+color:white;
+font-weight:bold;
+font-size:18px;
+margin-top:35px;
+z-index:1;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+/* card */
+
+.card{
+background:white;
+padding:30px;
+border-radius:18px;
+width:90%;
+max-width:650px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+display:none;
+}
+
+/* second page layout */
+
+.surprise-layout{
+display:flex;
+gap:30px;
+align-items:center;
+}
+
+/* typing text */
+
+.typing{
+font-size:20px;
+line-height:1.6;
+border-right:3px solid black;
+white-space:pre-wrap;
+overflow:hidden;
+}
+
+/* mobile fix ONLY for second page */
+
+@media(max-width:768px){
+
+.surprise-layout{
+flex-direction:column;
+text-align:center;
+}
+
+.surprise-layout img{
+width:75%;
+max-width:260px;
+height:auto;
+object-fit:contain;
+}
+
+.typing{
+font-size:18px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="introMusic">
+<source src="song_intro.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="music1">
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="music2">
+<source src="song2.mp3" type="audio/mpeg">
+</audio>
+
+<!-- balloons -->
+
+<img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" class="balloon" style="left:10%">
+<img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" class="balloon" style="left:35%;animation-delay:3s">
+<img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" class="balloon" style="left:70%;animation-delay:6s">
+
+<!-- Intro Music Button -->
+
+<button id="introButton" class="intro-btn" onclick="playIntro()">
+Click Before Open 🎵
+</button>
+
+<!-- Envelope -->
+
+<div id="envelope" class="envelope" onclick="openEnvelope()">
+
+<div class="flap"></div>
+
+<div class="envelope-text">
+Tap to Open 🎁
+</div>
+
+</div>
+
+<!-- First Card -->
+
+<div id="card" class="card">
+
+<h1 class="text-3xl md:text-4xl font-bold text-red-600 mb-4">
+🎂 Happy Birthday 🎂
+</h1>
+
+<div class="border-4 border-red-400 rounded-xl p-5 bg-white">
+
+<p class="text-xl md:text-2xl font-bold text-red-600 mb-3">
+Wishing You a very Happy Birthday
+</p>
+
+<p class="italic text-gray-700">
+"Count your life by smiles, not tears.
+Count your age by friends, not years."
+</p>
+
+</div>
+
+<button onclick="showSurprise()"
+class="mt-6 px-6 py-3 bg-red-500 text-white rounded-xl hover:bg-red-600">
+
+Click for a Surprise 🎊
+
+</button>
+
+</div>
+
+<!-- Second Page -->
+
+<div id="page2" class="card">
+
+<div class="surprise-layout">
+
+<img src="img.jpg"
+class="rounded-xl shadow-lg w-56 md:w-60 h-auto object-contain">
+
+<div id="message" class="typing"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* play intro music */
+
+function playIntro(){
+document.getElementById("introMusic").play();
+}
+
+/* open envelope */
+
+function openEnvelope(){
+
+document.getElementById("introMusic").pause();
+document.getElementById("music1").play();
+
+document.getElementById("introButton").style.display="none";
+
+document.getElementById("envelope").classList.add("open");
+
+confetti({
+particleCount:200,
+spread:90,
+origin:{y:0.6}
+});
+
+setTimeout(()=>{
+document.getElementById("envelope").style.display="none";
+document.getElementById("card").style.display="block";
+},900);
+
+}
+
+/* surprise */
+
+function showSurprise(){
+
+document.getElementById("music1").pause();
+document.getElementById("music2").play();
+
+confetti({
+particleCount:200,
+spread:100,
+origin:{y:0.6}
+});
+
+setTimeout(()=>{
+document.getElementById("card").style.display="none";
+document.getElementById("page2").style.display="block";
+startTyping();
+},700);
+
+}
+
+/* typing animation */
+
+const text = `Happy Birthday, Ananya! 🎉
+I wish all your dreams come true and that life brings you endless happiness and success. I always want to see you reach greater heights. ✨`;
+
+let index = 0;
+
+function startTyping(){
+
+const target = document.getElementById("message");
+
+function type(){
+if(index < text.length){
+target.innerHTML += text.charAt(index);
+index++;
+setTimeout(type,40);
+}
+}
+
+type();
+
+}
+
+/* confetti loop */
+
+setInterval(()=>{
+confetti({
+particleCount:25,
+spread:60,
+origin:{y:0}
+});
+},3000);
+
+</script>
+
+</body>
+</html>
